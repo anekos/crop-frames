@@ -3,6 +3,7 @@ from pathlib import Path
 import click
 
 import crop_frames.cropper as cropper
+import crop_frames.pdf_cropper as pdf_cropper
 
 TypePath = click.types.Path(path_type=Path)
 
@@ -18,9 +19,22 @@ def main(ctx: click.Context) -> None:
 @click.argument("source", type=TypePath, required=True)
 @click.argument("dest", type=TypePath, required=True)
 def command_crop(source: Path, dest: Path) -> None:
-    cropper.crop_white_frame_from_path(
-        input_path=source, output_path=dest, threshold=240
-    )
+    crop_file(source, dest)
+
+
+def crop_file(source: Path, dest: Path) -> None:
+    assert source.is_file(), f"Source {source} is not a file."
+    assert not dest.exists(), f"Destination {dest} already exists."
+
+    match source.suffix.lower():
+        case ".jpg", ".jpeg", ".png":
+            cropper.crop_white_frame_from_path(
+                input_path=source, output_path=dest, threshold=240
+            )
+        case ".pdf":
+            pdf_cropper.crop_pdf_white_frames(
+                input_path=source, output_path=dest, threshold=240, dpi=300
+            )
 
 
 if __name__ == "__main__":
