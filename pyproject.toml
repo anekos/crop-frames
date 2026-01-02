@@ -9,6 +9,7 @@ dependencies = [
     "numpy>=1.24.0",
     "click>=8.2.1",
     "pymupdf>=1.23.0",
+    "tqdm>=4.67.1",
 ]
 
 [project.scripts]
@@ -42,4 +43,8 @@ disallow_untyped_defs = true
 
 [[tool.mypy.overrides]]
 module = "fitz"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "tqdm"
 ignore_missing_imports = true

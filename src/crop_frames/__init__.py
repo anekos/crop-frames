@@ -33,7 +33,7 @@ def crop_file(source: Path, dest: Path) -> None:
             )
         case ".pdf":
             pdf_cropper.crop_pdf_white_frames(
-                input_path=source, output_path=dest, threshold=240, dpi=300
+                input_path=source, output_path=dest, threshold=240, dpi=72
             )
 
 
