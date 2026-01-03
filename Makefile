@@ -4,4 +4,4 @@ test:
 
 .PHONY: install
 install:
-	uv tool install --force .
+	uv tool install --force --reinstall .
