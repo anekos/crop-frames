@@ -56,8 +56,7 @@ def crop_pdf_white_frames(
     """
     doc = fitz.open(input_path)
 
-    # doc.page_count
-    for page_num in tqdm(range(10), desc="Processing pages"):
+    for page_num in tqdm(range(doc.page_count), desc="Processing pages"):
         page = doc[page_num]
         page.set_cropbox(_content_rect_from_raster(page, threshold, dpi))
 
